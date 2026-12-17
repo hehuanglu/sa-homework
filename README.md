@@ -5,20 +5,6 @@ Mô phỏng đăng ký môn:
 - Email, Học phí và Thời khóa biểu nhận qua queue riêng. Email chỉ in ra màn hình; đơn giá giả lập là **500.000 đồng/tín chỉ**. 
 - Mỗi sự kiện có mã thông báo, mã sinh viên, mã môn và số tín chỉ. Học phí ghi vào SQLite trong `.state/`; thời khóa biểu và thống kê lưu trong bộ nhớ khi chương trình chạy.
 
-## Cấu trúc và cách chạy
-
-Các service nằm trong `services/`; `publisher.py` gửi thông báo, `common.py` kết nối RabbitMQ, `shared_queue_demo.py` mô phỏng queue chung. `compose.yaml` cấu hình RabbitMQ và `evidence/` chứa ảnh minh chứng.
-
-Trong thư mục này, chạy `docker compose up -d --wait`, sau đó tạo môi trường bằng `python3 -m venv .venv` và cài thư viện bằng `.venv/bin/pip install -r requirements.txt`. Mở terminal riêng cho mỗi service:
-
-```sh
-.venv/bin/python -m services.email_service
-.venv/bin/python -m services.tuition_service
-.venv/bin/python -m services.schedule_service
-```
-
-Gửi thử: `.venv/bin/python publisher.py SV01 SA101 3 --id demo-001`. Để chạy Thống kê: `.venv/bin/python -m services.statistics_service`. Dashboard RabbitMQ: http://localhost:15672 (guest/guest).
-
 ## Trả lời câu hỏi
 
 ### 1. Đăng ký một môn, cả ba service có nhận được không?
